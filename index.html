@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>時期指定アニソンチャレンジ</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    #displayArea {
+      font-size: 48px;
+      margin: 20px;
+      color: #333;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 18px;
+      cursor: pointer;
+      background-color: #007acc;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      margin: 10px;
+    }
+
+    button:hover {
+      background-color: #005fa3;
+    }
+
+    .link-section {
+      margin-top: 40px;
+      padding: 30px;
+      background-color: #f8f8f8;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+    }
+
+    .link-section h2 {
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+
+    .links a {
+      display: inline-block;
+      margin: 10px 20px;
+      font-size: 18px;
+      color: #007acc;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>表示された時期に放送されたアニメの主題歌を歌ってね</h1>
+    
+    <div id="displayArea">----</div>
+    
+    <button onclick="showRandomYear()">年を表示</button>
+    <button onclick="showRandomSeason()">季節を表示</button>
+
+    <div class="link-section">
+      <h2>各クールのアニメ主題歌を調べる</h2>
+      <div class="links">
+        <a href="https://annict.com/works/2025-summer?display=grid_small" target="_blank">アニメ一覧(Annict)</a>
+        <a href="https://dic.nicovideo.jp/a/%E3%82%A2%E3%83%8B%E3%83%A1%E4%BD%9C%E5%93%81%E4%B8%80%E8%A6%A7%28%E6%99%82%E6%9C%9F%E5%88%A5%29" target="_blank">アニメ一覧(ニコニコ大百科)</a>
+        <a href="http://anison.info/" target="_blank">主題歌検索(Anison Generation)</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentYear = null;
+    let currentSeason = null;
+
+    function showRandomYear() {
+      const minYear = 1995;
+      const maxYear = 2025;
+      currentYear = Math.floor(Math.random() * (maxYear - minYear + 1)) + minYear;
+
+      // 季節をリセット
+      currentSeason = null;
+
+      updateDisplay();
+    }
+
+    function showRandomSeason() {
+      const seasons = ["春/4-6月", "夏/7-9月", "秋/10-12月", "冬/1-3月"];
+      currentSeason = seasons[Math.floor(Math.random() * seasons.length)];
+      updateDisplay();
+    }
+
+    function updateDisplay() {
+      const yearText = currentYear !== null ? currentYear + "年" : "----";
+      const seasonText = currentSeason !== null ? "（" + currentSeason + "）" : "";
+      document.getElementById("displayArea").textContent = yearText + seasonText;
+    }
+  </script>
+
+</body>
+</html>
